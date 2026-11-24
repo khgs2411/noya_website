@@ -1124,6 +1124,7 @@ const resources = {
         reformerPilatesStudio: 'Reformer Pilates Studio: 10 HaYarden Street, Tal Shahar',
       },
       footer: "© 2025 Noya's flow. All rights reserved.",
+      creditPrefix: 'Made by',
       footerLinks: {
         terms: 'Terms',
       },
@@ -2242,6 +2243,7 @@ const resources = {
         reformerPilatesStudio: 'Студия пилатеса на реформерах: ул. ха-Ярден, 10, Таль-Шахар',
       },
       footer: "© 2025 Noya's flow. Все права защищены.",
+      creditPrefix: 'Сделано в',
       footerLinks: {
         terms: 'Условия',
       },
@@ -3359,6 +3361,7 @@ const resources = {
         reformerPilatesStudio: 'סטודיו לפילאטיס מכשירים: נהר הירדן 10, טל שחר',
       },
       footer: "© 2025 Noya's flow. כל הזכויות שמורות.",
+      creditPrefix: 'נבנה על ידי',
       footerLinks: {
         terms: 'תנאים',
       },

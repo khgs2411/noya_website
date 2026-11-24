@@ -59,6 +59,32 @@ export function ContactSection() {
             </a>
           </nav>
         </div>
+        <div className="mt-3 flex min-h-6 justify-center text-[0.6875rem] leading-4">
+          <a
+            className="group inline-flex min-h-6 items-center gap-[.45em] whitespace-nowrap rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+            href="https://class-kit-studio.topsyde.quest/"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg
+              className="size-[1.05em] flex-none transition-transform duration-500 group-hover:rotate-x-180 group-focus-visible:rotate-x-180 motion-reduce:transition-none motion-reduce:group-hover:transform-none motion-reduce:group-focus-visible:transform-none"
+              viewBox="0 0 30 30"
+              aria-hidden="true"
+            >
+              <path
+                fill="currentColor"
+                fillRule="evenodd"
+                d="M0 0h30v30H0z M7 7.5h16v4h-6v11h-4v-11H7z"
+              />
+            </svg>
+            <span>
+              {t("creditPrefix")}{" "}
+              <bdi dir="ltr" className="group-hover:underline group-hover:underline-offset-[.25em] group-focus-visible:underline group-focus-visible:underline-offset-[.25em]">
+                Topsyde Studios
+              </bdi>
+            </span>
+          </a>
+        </div>
       </ScrollReveal>
     </footer>
   );
