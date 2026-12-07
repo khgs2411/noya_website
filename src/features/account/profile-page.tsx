@@ -31,7 +31,6 @@ import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { healthDeclarationPath, images } from "@/content/site-content";
-import type { ReadProfile } from "@/features/account/low-entries-notice";
 import { DocumentAgreement } from "@/features/documents/document-agreement";
 import { useHealthDeclaration } from "@/features/documents/use-health-declaration";
 import { getUserSupportingEmail } from "@/features/users/user-labels";
@@ -201,13 +200,7 @@ function getMembershipStockValue(
   );
 }
 
-export function ProfilePage({
-  onNavigate,
-  readProfile,
-}: {
-  onNavigate: (path: string) => void;
-  readProfile: ReadProfile;
-}) {
+export function ProfilePage({ onNavigate }: { onNavigate: (path: string) => void }) {
   const { t, i18n } = useTranslation();
   const {
     client,
@@ -245,7 +238,7 @@ export function ProfilePage({
       setErrorMessage(null);
     }
 
-    const result = await readProfile(client);
+    const result = await client.profile.get();
 
     if (result.error) {
       if (options?.silent) return;
@@ -286,7 +279,7 @@ export function ProfilePage({
           );
         });
     }
-  }, [client, readProfile, session]);
+  }, [client, session]);
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {

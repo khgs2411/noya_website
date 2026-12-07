@@ -25,7 +25,7 @@ import { BrowserStorageNotice } from "@/components/site/browser-storage-notice";
 import { InstallAppPrompt } from "@/components/site/install-app-prompt";
 import { SiteHeader } from "@/components/site/site-header";
 import { FrontendPreviewNotice } from "@/components/site/frontend-preview-notice";
-import { useLowEntriesNotice } from "@/features/account/low-entries-notice";
+import { LowEntriesNotice } from "@/features/account/low-entries-notice";
 import { PendingSignupTermsAcceptance } from "@/features/documents/pending-signup-terms-acceptance";
 import { productDocumentTypes } from "@/features/documents/product-document-types";
 import type { ManagerAccessSnapshot } from "@/features/manager/manager-page";
@@ -170,9 +170,6 @@ export default function App() {
   const [aboutExpanded, setAboutExpanded] = useState(false);
   const [activeImage, setActiveImage] = useState<string | null>(null);
   const [route, setRoute] = useState(getCurrentRoute);
-  const { notice: lowEntriesNotice, readProfile } = useLowEntriesNotice(
-    !isAuthPath(route.pathname) && !isProfilePath(route.pathname),
-  );
   const [managerAccessSnapshot, setManagerAccessSnapshot] =
     useState<ManagerAccessSnapshot | null>(null);
   const menuFocusReturnRef = useRef<HTMLElement | null>(null);
@@ -437,7 +434,7 @@ export default function App() {
     return (
       <>
         {renderWithMenu(page, showHeader)}
-        {lowEntriesNotice}
+        <LowEntriesNotice />
         <PendingSignupTermsAcceptance />
         <InstallAppPrompt />
         <BrowserStorageNotice />
@@ -453,10 +450,7 @@ export default function App() {
   }
 
   if (isProfilePath(route.pathname)) {
-    return renderPage(
-      <ProfilePage onNavigate={navigateTo} readProfile={readProfile} />,
-      true,
-    );
+    return renderPage(<ProfilePage onNavigate={navigateTo} />, true);
   }
 
   if (isManagerPath(route.pathname)) {
@@ -501,7 +495,7 @@ export default function App() {
 
   if (isLessonsPath(route.pathname)) {
     return renderPage(
-      <LessonsPage search={route.search} onNavigate={navigateTo} readProfile={readProfile} />,
+      <LessonsPage search={route.search} onNavigate={navigateTo} />,
       true,
     );
   }
