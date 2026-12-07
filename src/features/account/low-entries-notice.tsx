@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { ToastStack } from "@/components/ui/toast";
 import { useToastQueue } from "@/components/ui/use-toast-queue";
+import i18n from "@/i18n";
 
 export function LowEntriesNotice() {
   const { client, session } = useProductContext();
@@ -29,7 +30,7 @@ export function LowEntriesNotice() {
 }
 
 function SignedInNotice({ client, marker }: { client: ClassKitClient; marker: string }) {
-  const { i18n } = useTranslation();
+  const { i18n: { language } } = useTranslation();
   const { toasts, showToast, dismissToast } = useToastQueue();
   const checked = useRef(false);
 
@@ -70,7 +71,7 @@ function SignedInNotice({ client, marker }: { client: ClassKitClient; marker: st
     return () => {
       cancelled = true;
     };
-  }, [client, i18n, marker, showToast]);
+  }, [client, marker, showToast]);
 
-  return <ToastStack toasts={toasts} dir={i18n.dir()} onDismiss={dismissToast} />;
+  return <ToastStack toasts={toasts} dir={i18n.dir(language)} onDismiss={dismissToast} />;
 }
