@@ -30,6 +30,7 @@ export type CustomerDirectoryState = {
   records: Customer[];
   reconcile: (customer: Customer) => void;
   refresh: () => void;
+  refreshFromStart: () => void;
   retry: () => void;
   search: string;
   setFilter: (filter: CustomerDirectoryFilter) => void;
@@ -158,6 +159,7 @@ export function useCustomerDirectory({
     setPageIndex(0);
     setError(null);
     setFailedNextCursor(null);
+    setLoadStatus("loading");
     setFilterState(nextFilter);
   }, [filter]);
 
@@ -203,6 +205,12 @@ export function useCustomerDirectory({
       reset: pages.length === 0,
     });
   }, [currentPage, load, loadStatus, pages.length]);
+
+  const refreshFromStart = useCallback(() => {
+    setPages([]);
+    setPageIndex(0);
+    void load({ cursor: null, reset: true });
+  }, [load]);
 
   const retry = useCallback(() => {
     if (failedNextCursor) {
@@ -270,6 +278,7 @@ export function useCustomerDirectory({
     records: canReadCustomers ? currentPage?.records ?? [] : [],
     reconcile,
     refresh,
+    refreshFromStart,
     retry,
     search,
     setFilter,

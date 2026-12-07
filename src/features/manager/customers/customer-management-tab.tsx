@@ -507,9 +507,10 @@ export function CustomerManagementTab({
     if (!result) return { ok: false };
 
     reconcileCustomer(result.customer);
+    if (directory.search.trim()) directory.refreshFromStart();
     setNotice(t("manager.customerActions.mutation.updated"));
     return { ok: true };
-  }, [client, reconcileCustomer, runCustomerMutation, t]);
+  }, [client, directory, reconcileCustomer, runCustomerMutation, t]);
 
   const changeLifecycle = useCallback(async (action: "deactivate" | "reactivate") => {
     if (!selectedCustomer) return { ok: false };
