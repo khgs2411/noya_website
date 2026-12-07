@@ -5,6 +5,7 @@ import type {
   MembershipGrant,
   MembershipLedgerEntry,
   MembershipMode,
+  MembershipRenewal,
   MembershipType,
   ClassTemplate,
 } from "@class-kit/react";
@@ -37,6 +38,7 @@ type LoadStatus = "idle" | "loading" | "loaded" | "error";
 type MembershipForm = {
   name: string;
   mode: MembershipMode;
+  renewal: MembershipRenewal;
   templateId: string;
   defaultStock: string;
   defaultDurationDays: string;
@@ -81,6 +83,7 @@ const modeOptions: MembershipMode[] = [
 const initialForm: MembershipForm = {
   name: "",
   mode: "limited_stock",
+  renewal: "none",
   templateId: "",
   defaultStock: "10",
   defaultDurationDays: "30",
@@ -122,7 +125,8 @@ function buildTypeInput(
   form: MembershipForm,
   t: (key: string) => string,
 ) {
-  const defaultStock = supportsStock(form.mode)
+  const hasStock = supportsStock(form.mode);
+  const defaultStock = hasStock
     ? parseOptionalPositiveInteger(form.defaultStock)
     : null;
   const defaultDurationDays = supportsDuration(form.mode)
@@ -136,10 +140,36 @@ function buildTypeInput(
   return {
     name: form.name.trim(),
     mode: form.mode,
+    renewal: hasStock ? form.renewal : undefined,
     templateId: form.templateId || null,
     defaultStock,
     defaultDurationDays,
   };
+}
+
+function MonthlyRenewalField({
+  mode,
+  renewal,
+  onChange,
+}: {
+  mode: MembershipMode;
+  renewal: MembershipRenewal;
+  onChange: (renewal: MembershipRenewal) => void;
+}) {
+  const { t } = useTranslation();
+  if (!supportsStock(mode)) return null;
+
+  return (
+    <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm leading-6 text-foreground/72">
+      <input
+        type="checkbox"
+        className="size-4 shrink-0 accent-blush-strong"
+        checked={renewal === "monthly"}
+        onChange={(event) => onChange(event.target.checked ? "monthly" : "none")}
+      />
+      <span>{t("manager.memberships.renewal.monthly")}</span>
+    </label>
+  );
 }
 
 function getTemplateBindingLabel(
@@ -675,6 +705,7 @@ export function MembershipManagementTab({
         client.management.memberships.updateType({
           membershipTypeId: editingForm.membershipTypeId,
           name: input.name,
+          renewal: input.renewal,
           defaultStock: input.defaultStock,
           defaultDurationDays: input.defaultDurationDays,
           ...(input.templateId === editingForm.initialTemplateId
@@ -1447,6 +1478,11 @@ export function MembershipManagementTab({
                 />
               </label>
             )}
+            <MonthlyRenewalField
+              mode={form.mode}
+              renewal={form.renewal}
+              onChange={(renewal) => setForm((current) => ({ ...current, renewal }))}
+            />
             <Button
               type="submit"
               className="rounded-full"
@@ -1598,6 +1634,15 @@ export function MembershipManagementTab({
                             />
                           </label>
                         )}
+                        <MonthlyRenewalField
+                          mode={editingForm.mode}
+                          renewal={editingForm.renewal}
+                          onChange={(renewal) =>
+                            setEditingForm((current) =>
+                              current ? { ...current, renewal } : current,
+                            )
+                          }
+                        />
                         <div className="flex flex-wrap gap-2">
                           <Button
                             type="submit"
@@ -1638,6 +1683,12 @@ export function MembershipManagementTab({
                         </div>
 
                         <dl className="mt-4 grid gap-2 text-sm text-foreground/68">
+                          <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-3">
+                            <dt>{t("manager.memberships.renewal.label")}</dt>
+                            <dd className="min-w-0 text-foreground sm:text-end">
+                              {t(`manager.memberships.renewal.${membershipType.renewal}`)}
+                            </dd>
+                          </div>
                           <div className="flex justify-between gap-3">
                             <dt>{t("manager.memberships.defaultStock")}</dt>
                             <dd className="text-foreground">
@@ -1688,6 +1739,7 @@ export function MembershipManagementTab({
                                 membershipTypeId: membershipType.id,
                                 name: membershipType.name,
                                 mode: membershipType.mode,
+                                renewal: membershipType.renewal,
                                 templateId: membershipType.template_id ?? "",
                                 initialTemplateId: membershipType.template_id,
                                 defaultStock: formatNullableNumber(
