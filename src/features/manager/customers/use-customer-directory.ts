@@ -31,10 +31,14 @@ export type CustomerDirectoryState = {
   reconcile: (customer: Customer) => void;
   refresh: () => void;
   retry: () => void;
+  search: string;
   setFilter: (filter: CustomerDirectoryFilter) => void;
+  setSearch: (search: string) => void;
 };
 
 const PAGE_SIZE = 24;
+// Default pause after typing before requesting search results.
+const DEFAULT_SEARCH_DELAY_MS = 300;
 
 export function useCustomerDirectory({
   client,
@@ -48,6 +52,7 @@ export function useCustomerDirectory({
   initialFilter?: CustomerDirectoryFilter;
 }) {
   const [filter, setFilterState] = useState<CustomerDirectoryFilter>(initialFilter);
+  const [search, setSearchState] = useState("");
   const [pages, setPages] = useState<CustomerPage[]>([]);
   const [pageIndex, setPageIndex] = useState(0);
   const [loadStatus, setLoadStatus] = useState<LoadStatus>("idle");
@@ -83,6 +88,7 @@ export function useCustomerDirectory({
       try {
         const result = await client.management.customers.list({
           limit: PAGE_SIZE,
+          search,
           ...(cursor ? { cursor } : {}),
           ...(filter === "all" ? {} : { status: filter }),
         });
@@ -127,7 +133,7 @@ export function useCustomerDirectory({
         setLoadStatus("error");
       }
     },
-    [canReadCustomers, client, filter, onForbidden],
+    [canReadCustomers, client, filter, onForbidden, search],
   );
 
   useEffect(() => {
@@ -136,13 +142,13 @@ export function useCustomerDirectory({
     if (client && canReadCustomers && !accessChanged) {
       timeoutId = window.setTimeout(() => {
         void load({ cursor: null, reset: true });
-      }, 0);
+      }, search ? DEFAULT_SEARCH_DELAY_MS : 0);
     }
     return () => {
       if (timeoutId !== null) window.clearTimeout(timeoutId);
       requestRef.current += 1;
     };
-  }, [accessChanged, canReadCustomers, client, filter, load]);
+  }, [accessChanged, canReadCustomers, client, filter, load, search]);
 
   const currentPage = pages[pageIndex] ?? null;
   const setFilter = useCallback((nextFilter: CustomerDirectoryFilter) => {
@@ -154,6 +160,17 @@ export function useCustomerDirectory({
     setFailedNextCursor(null);
     setFilterState(nextFilter);
   }, [filter]);
+
+  const setSearch = useCallback((nextSearch: string) => {
+    if (nextSearch === search) return;
+    requestRef.current += 1;
+    setPages([]);
+    setPageIndex(0);
+    setError(null);
+    setFailedNextCursor(null);
+    setLoadStatus("loading");
+    setSearchState(nextSearch);
+  }, [search]);
 
   const next = useCallback(() => {
     if (loadStatus === "loading") return;
@@ -254,7 +271,9 @@ export function useCustomerDirectory({
     reconcile,
     refresh,
     retry,
+    search,
     setFilter,
+    setSearch,
   };
 
   return directory;

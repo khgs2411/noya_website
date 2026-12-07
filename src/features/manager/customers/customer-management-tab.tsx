@@ -587,12 +587,22 @@ export function CustomerManagementTab({
         </div>
       </header>
 
-      <div className="flex flex-wrap gap-2">
-        {(["all", "active", "inactive"] as CustomerDirectoryFilter[]).map((filter) => (
-          <Button key={filter} variant={directory.filter === filter ? "default" : "outline"} size="sm" className="rounded-full" aria-pressed={directory.filter === filter} onClick={() => changeFilter(filter)}>
-            {t(`manager.customers.filters.${filter}`)}
-          </Button>
-        ))}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap gap-2">
+          {(["all", "active", "inactive"] as CustomerDirectoryFilter[]).map((filter) => (
+            <Button key={filter} variant={directory.filter === filter ? "default" : "outline"} size="sm" className="rounded-full" aria-pressed={directory.filter === filter} onClick={() => changeFilter(filter)}>
+              {t(`manager.customers.filters.${filter}`)}
+            </Button>
+          ))}
+        </div>
+        <input
+          type="search"
+          className="min-h-11 w-full rounded-xl border border-blush/24 bg-background/70 px-3 text-foreground outline-none focus:border-blush-strong sm:max-w-xs"
+          aria-label={t("manager.customers.search")}
+          placeholder={t("manager.customers.search")}
+          value={directory.search}
+          onChange={(event) => { closeDetail(); directory.setSearch(event.target.value); }}
+        />
       </div>
 
       {directory.accessChanged && <Notice text={t("manager.customers.accessChanged")} icon={<AlertCircle className="size-4" />} />}
@@ -601,7 +611,7 @@ export function CustomerManagementTab({
       {directory.loadStatus === "error" && !directory.accessChanged && (
         <Notice text={t("manager.customers.errorBody")} icon={<AlertCircle className="size-4" />} action={<Button size="sm" variant="outline" onClick={directory.retry}>{t("manager.customers.retry")}</Button>} />
       )}
-      {directory.loadStatus === "loaded" && directory.records.length === 0 && <Notice text={t("manager.customers.empty")} />}
+      {directory.loadStatus === "loaded" && directory.records.length === 0 && <Notice text={t(directory.search.trim() ? "manager.customers.noSearchResults" : "manager.customers.empty")} />}
       {directory.records.length > 0 && (
         <div className="grid gap-2">
           {directory.records.map((customer) => (
