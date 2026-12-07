@@ -25,6 +25,7 @@ import { BrowserStorageNotice } from "@/components/site/browser-storage-notice";
 import { InstallAppPrompt } from "@/components/site/install-app-prompt";
 import { SiteHeader } from "@/components/site/site-header";
 import { FrontendPreviewNotice } from "@/components/site/frontend-preview-notice";
+import { LowEntriesNotice } from "@/features/account/low-entries-notice";
 import { PendingSignupTermsAcceptance } from "@/features/documents/pending-signup-terms-acceptance";
 import { productDocumentTypes } from "@/features/documents/product-document-types";
 import type { ManagerAccessSnapshot } from "@/features/manager/manager-page";
@@ -433,6 +434,7 @@ export default function App() {
     return (
       <>
         {renderWithMenu(page, showHeader)}
+        <LowEntriesNotice />
         <PendingSignupTermsAcceptance />
         <InstallAppPrompt />
         <BrowserStorageNotice />

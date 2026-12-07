@@ -376,7 +376,7 @@ const resources = {
           },
         },
         customers: {
-          search: 'Search by name, email or phone', noSearchResults: 'No customers match your search.', eyebrow: 'Customers', title: 'Customers', body: 'Browse the people your studio serves and review their available service and access context.', denied: 'Customer access is not enabled for your manager role.', refresh: 'Refresh', loading: 'Loading customers.', empty: 'No customers match this view.', errorBody: 'Customers could not load. Try again.', retry: 'Retry', previous: 'Previous', next: 'Next', loadingDetail: 'Loading customer details.', detailError: 'Customer details could not load.', unnamed: 'Unnamed customer', linked: 'Login linked', unlinked: 'No login linked', lifecycleLabel: 'Lifecycle', linkageLabel: 'Login access', originLabel: 'Source', identity: 'Customer identity', detailTitle: 'Customer details', detailEyebrow: 'Customer', close: 'Close details', memberships: 'Membership context', linkedAccess: 'Linked access', loadingContext: 'Loading context.', contextUnavailable: 'This context is not available to your manager role.', contextError: 'This context could not load.', accessChanged: 'Your access changed. Protected customer data was cleared.', membershipUnknown: 'Membership', remainingStock: '{{count}} entries remaining', noMemberships: 'No membership grants yet.', recentActivity: 'Recent activity', linkageError: 'This customer has inconsistent login linkage data. Linked access was not loaded.', noLogin: 'No login linked.', accessStatus: 'Access status', accessScope: 'Access scope', assignedRoles: 'Assigned roles', unknownRole: 'Unnamed role', noRoles: 'No roles assigned', effectivePermissions: 'Effective permissions', revokeRole: 'Remove role', chooseRole: 'Choose a role', assignRole: 'Assign role', selectedMissing: 'The selected customer is no longer available.', validUntil: 'Valid until {{date}}', noExpiry: 'No expiry date', filters: { all: 'All', active: 'Active', inactive: 'Inactive' }, lifecycle: { active: 'Active', inactive: 'Inactive' }, origin: { managerCreated: 'Created by manager', signup: 'Signup', other: 'Other source' }, membershipStatus: { active: 'Active', inactive: 'Inactive', revoked: 'Revoked', replaced: 'Replaced', expired: 'Expired' }, membershipEvent: { membership_granted: 'Membership granted', membership_set: 'Membership set', membership_upgraded: 'Membership upgraded', membership_revoked: 'Membership revoked', class_registration: 'Class registration', registration_cancelled: 'Registration cancelled', class_cancelled_restore: 'Class cancellation restored', manager_adjustment: 'Manager adjustment' }, userStatus: { active: 'Active', inactive: 'Inactive' }, scope: { product: 'Studio', platform: 'Platform' },
+          search: 'Search by name, email or phone', noSearchResults: 'No customers match your search.', eyebrow: 'Customers', title: 'Customers', body: 'Browse the people your studio serves and review their available service and access context.', denied: 'Customer access is not enabled for your manager role.', refresh: 'Refresh', loading: 'Loading customers.', empty: 'No customers match this view.', errorBody: 'Customers could not load. Try again.', retry: 'Retry', previous: 'Previous', next: 'Next', loadingDetail: 'Loading customer details.', detailError: 'Customer details could not load.', unnamed: 'Unnamed customer', linked: 'Login linked', unlinked: 'No login linked', lifecycleLabel: 'Lifecycle', linkageLabel: 'Login access', originLabel: 'Source', identity: 'Customer identity', detailTitle: 'Customer details', detailEyebrow: 'Customer', close: 'Close details', memberships: 'Membership context', linkedAccess: 'Linked access', loadingContext: 'Loading context.', contextUnavailable: 'This context is not available to your manager role.', contextError: 'This context could not load.', accessChanged: 'Your access changed. Protected customer data was cleared.', membershipUnknown: 'Membership', remainingStock: '{{count}} entries remaining', noMemberships: 'No membership grants yet.', recentActivity: 'Recent activity', linkageError: 'This customer has inconsistent login linkage data. Linked access was not loaded.', noLogin: 'No login linked.', accessStatus: 'Access status', accessScope: 'Access scope', assignedRoles: 'Assigned roles', unknownRole: 'Unnamed role', noRoles: 'No roles assigned', effectivePermissions: 'Effective permissions', revokeRole: 'Remove role', chooseRole: 'Choose a role', assignRole: 'Assign role', selectedMissing: 'The selected customer is no longer available.', validUntil: 'Valid until {{date}}', noExpiry: 'No expiry date', filters: { all: 'All', active: 'Active', inactive: 'Inactive' }, lifecycle: { active: 'Active', inactive: 'Inactive' }, origin: { managerCreated: 'Created by manager', signup: 'Signup', other: 'Other source' }, membershipStatus: { active: 'Active', inactive: 'Inactive', revoked: 'Revoked', replaced: 'Replaced', expired: 'Expired' }, membershipEvent: { membership_granted: 'Membership granted', membership_set: 'Membership set', membership_upgraded: 'Membership upgraded', membership_revoked: 'Membership revoked', class_registration: 'Class registration', registration_cancelled: 'Registration cancelled', class_cancelled_restore: 'Class cancellation restored', manager_adjustment: 'Manager adjustment', monthly_renewal: 'Monthly renewal' }, userStatus: { active: 'Active', inactive: 'Inactive' }, scope: { product: 'Studio', platform: 'Platform' },
         },
         customerMerge: {
           selections: { source: 'source customer', survivor: 'linked customer', replacement: 'replacement' }, participantAttendance: { present: 'Present', absent: 'Absent' }, participantKinds: { registered: 'Registered', walk_in: 'Walk-in', trial: 'Trial' }, participantAttendanceRules: { present_wins: 'Present attendance is kept.' }, participantRepresentationRules: { survivor_wins: 'Linked customer representation is kept.' },
@@ -478,6 +478,7 @@ const resources = {
           inactiveTemplate: '{{templateName}} (inactive)',
           missingTemplate: 'Unavailable template ({{templateId}})',
           defaultStock: 'Default entries',
+          renewal: { label: 'Renewal', monthly: 'Renews on the 1st of each month', none: 'Does not renew' },
           defaultDurationDays: 'Default duration',
           create: 'Create membership',
           edit: 'Edit',
@@ -541,6 +542,7 @@ const resources = {
             registration_cancelled: 'Registration cancelled',
             class_cancelled_restore: 'Class cancelled restore',
             manager_adjustment: 'Manager adjustment',
+            monthly_renewal: 'Monthly renewal',
           },
         },
         detail: {
@@ -945,6 +947,16 @@ const resources = {
           validUntil: 'Valid until',
           remaining: '{{stockRatio}} remaining',
           remainingSuffix: 'remaining',
+          lowEntries: {
+            monthly: {
+              title: 'You have 2 entries left',
+              description: 'Your entries reset on the 1st of the month.',
+            },
+            none: {
+              title: 'You have only 2 entries left',
+              description: 'Please buy a new membership once they run out.',
+            },
+          },
           unlimited: 'Unlimited',
           noEndDate: 'No end date',
         },
@@ -1495,7 +1507,7 @@ const resources = {
           },
         },
         customers: {
-          search: 'Поиск по имени, почте или телефону', noSearchResults: 'По вашему запросу клиенты не найдены.', eyebrow: 'Клиенты', title: 'Клиенты', body: 'Просматривайте людей, которых обслуживает студия, и их доступный сервисный контекст.', denied: 'Доступ к клиентам не включён для вашей роли.', refresh: 'Обновить', loading: 'Загружаем клиентов.', empty: 'В этом представлении нет клиентов.', errorBody: 'Не удалось загрузить клиентов. Попробуйте ещё раз.', retry: 'Повторить', previous: 'Назад', next: 'Далее', loadingDetail: 'Загружаем данные клиента.', detailError: 'Не удалось загрузить данные клиента.', unnamed: 'Клиент без имени', linked: 'Вход привязан', unlinked: 'Вход не привязан', lifecycleLabel: 'Статус клиента', linkageLabel: 'Доступ к входу', originLabel: 'Источник', identity: 'Данные клиента', detailTitle: 'Данные клиента', detailEyebrow: 'Клиент', close: 'Закрыть данные', memberships: 'Контекст абонемента', linkedAccess: 'Связанный доступ', loadingContext: 'Загружаем контекст.', contextUnavailable: 'Этот контекст недоступен вашей роли.', contextError: 'Не удалось загрузить этот контекст.', accessChanged: 'Ваш доступ изменился. Защищённые данные клиента очищены.', membershipUnknown: 'Абонемент', remainingStock: 'Осталось занятий: {{count}}', noMemberships: 'Абонементов пока нет.', recentActivity: 'Недавняя активность', linkageError: 'Данные о привязке входа противоречивы. Связанный доступ не загружен.', noLogin: 'Вход не привязан.', accessStatus: 'Статус доступа', accessScope: 'Область доступа', assignedRoles: 'Назначенные роли', unknownRole: 'Роль без имени', noRoles: 'Роли не назначены', effectivePermissions: 'Эффективные разрешения', revokeRole: 'Удалить роль', chooseRole: 'Выберите роль', assignRole: 'Назначить роль', selectedMissing: 'Выбранный клиент больше недоступен.', validUntil: 'Действует до {{date}}', noExpiry: 'Без срока окончания', filters: { all: 'Все', active: 'Активные', inactive: 'Неактивные' }, lifecycle: { active: 'Активный', inactive: 'Неактивный' }, origin: { managerCreated: 'Создан менеджером', signup: 'Регистрация', other: 'Другой источник' }, membershipStatus: { active: 'Активен', inactive: 'Неактивен', revoked: 'Отозван', replaced: 'Заменён', expired: 'Истёк' }, membershipEvent: { membership_granted: 'Абонемент выдан', membership_set: 'Абонемент установлен', membership_upgraded: 'Абонемент обновлён', membership_revoked: 'Абонемент отозван', class_registration: 'Запись на занятие', registration_cancelled: 'Запись отменена', class_cancelled_restore: 'Отмена занятия восстановлена', manager_adjustment: 'Корректировка менеджера' }, userStatus: { active: 'Активен', inactive: 'Неактивен' }, scope: { product: 'Студия', platform: 'Платформа' },
+          search: 'Поиск по имени, почте или телефону', noSearchResults: 'По вашему запросу клиенты не найдены.', eyebrow: 'Клиенты', title: 'Клиенты', body: 'Просматривайте людей, которых обслуживает студия, и их доступный сервисный контекст.', denied: 'Доступ к клиентам не включён для вашей роли.', refresh: 'Обновить', loading: 'Загружаем клиентов.', empty: 'В этом представлении нет клиентов.', errorBody: 'Не удалось загрузить клиентов. Попробуйте ещё раз.', retry: 'Повторить', previous: 'Назад', next: 'Далее', loadingDetail: 'Загружаем данные клиента.', detailError: 'Не удалось загрузить данные клиента.', unnamed: 'Клиент без имени', linked: 'Вход привязан', unlinked: 'Вход не привязан', lifecycleLabel: 'Статус клиента', linkageLabel: 'Доступ к входу', originLabel: 'Источник', identity: 'Данные клиента', detailTitle: 'Данные клиента', detailEyebrow: 'Клиент', close: 'Закрыть данные', memberships: 'Контекст абонемента', linkedAccess: 'Связанный доступ', loadingContext: 'Загружаем контекст.', contextUnavailable: 'Этот контекст недоступен вашей роли.', contextError: 'Не удалось загрузить этот контекст.', accessChanged: 'Ваш доступ изменился. Защищённые данные клиента очищены.', membershipUnknown: 'Абонемент', remainingStock: 'Осталось занятий: {{count}}', noMemberships: 'Абонементов пока нет.', recentActivity: 'Недавняя активность', linkageError: 'Данные о привязке входа противоречивы. Связанный доступ не загружен.', noLogin: 'Вход не привязан.', accessStatus: 'Статус доступа', accessScope: 'Область доступа', assignedRoles: 'Назначенные роли', unknownRole: 'Роль без имени', noRoles: 'Роли не назначены', effectivePermissions: 'Эффективные разрешения', revokeRole: 'Удалить роль', chooseRole: 'Выберите роль', assignRole: 'Назначить роль', selectedMissing: 'Выбранный клиент больше недоступен.', validUntil: 'Действует до {{date}}', noExpiry: 'Без срока окончания', filters: { all: 'Все', active: 'Активные', inactive: 'Неактивные' }, lifecycle: { active: 'Активный', inactive: 'Неактивный' }, origin: { managerCreated: 'Создан менеджером', signup: 'Регистрация', other: 'Другой источник' }, membershipStatus: { active: 'Активен', inactive: 'Неактивен', revoked: 'Отозван', replaced: 'Заменён', expired: 'Истёк' }, membershipEvent: { membership_granted: 'Абонемент выдан', membership_set: 'Абонемент установлен', membership_upgraded: 'Абонемент обновлён', membership_revoked: 'Абонемент отозван', class_registration: 'Запись на занятие', registration_cancelled: 'Запись отменена', class_cancelled_restore: 'Отмена занятия восстановлена', manager_adjustment: 'Корректировка менеджера', monthly_renewal: 'Ежемесячное обновление' }, userStatus: { active: 'Активен', inactive: 'Неактивен' }, scope: { product: 'Студия', platform: 'Платформа' },
         },
         customerMerge: {
           selections: { source: 'исходный клиент', survivor: 'связанный клиент', replacement: 'замена' }, participantAttendance: { present: 'Присутствовал', absent: 'Отсутствовал' }, participantKinds: { registered: 'Зарегистрирован', walk_in: 'Без регистрации', trial: 'Пробное занятие' }, participantAttendanceRules: { present_wins: 'Сохранена отметка о присутствии.' }, participantRepresentationRules: { survivor_wins: 'Сохранено представление связанного клиента.' },
@@ -1597,6 +1609,7 @@ const resources = {
           inactiveTemplate: '{{templateName}} (неактивен)',
           missingTemplate: 'Недоступный шаблон ({{templateId}})',
           defaultStock: 'Количество занятий',
+          renewal: { label: 'Продление', monthly: 'Обновляется 1-го числа каждого месяца', none: 'Без продления' },
           defaultDurationDays: 'Срок действия',
           create: 'Создать абонемент',
           edit: 'Редактировать',
@@ -1660,6 +1673,7 @@ const resources = {
             registration_cancelled: 'Запись отменена',
             class_cancelled_restore: 'Возврат после отмены занятия',
             manager_adjustment: 'Коррекция менеджером',
+            monthly_renewal: 'Ежемесячное обновление',
           },
         },
         detail: {
@@ -2064,6 +2078,16 @@ const resources = {
           validUntil: 'Действует до',
           remaining: '{{stockRatio}} осталось',
           remainingSuffix: 'осталось',
+          lowEntries: {
+            monthly: {
+              title: 'У вас осталось 2 занятия',
+              description: 'Количество занятий обновится 1-го числа месяца.',
+            },
+            none: {
+              title: 'У вас осталось всего 2 занятия',
+              description: 'Пожалуйста, купите новый абонемент, когда они закончатся.',
+            },
+          },
           unlimited: 'Без ограничения',
           noEndDate: 'Без даты окончания',
         },
@@ -2614,7 +2638,7 @@ const resources = {
           },
         },
         customers: {
-          search: 'חיפוש לפי שם, אימייל או טלפון', noSearchResults: 'לא נמצאו לקוחות שמתאימות לחיפוש.', eyebrow: 'לקוחות', title: 'לקוחות', body: 'עיון באנשים שהסטודיו משרת ובהקשר השירות והגישה הזמין עבורם.', denied: 'גישת לקוחות אינה זמינה לתפקיד הניהול שלך.', refresh: 'רענון', loading: 'טוענים לקוחות.', empty: 'אין לקוחות בתצוגה הזו.', errorBody: 'לא ניתן לטעון לקוחות. אפשר לנסות שוב.', retry: 'ניסיון נוסף', previous: 'הקודם', next: 'הבא', loadingDetail: 'טוענים פרטי לקוחה.', detailError: 'לא ניתן לטעון פרטי לקוחה.', unnamed: 'לקוחה ללא שם', linked: 'כניסה מקושרת', unlinked: 'אין כניסה מקושרת', lifecycleLabel: 'מצב לקוחה', linkageLabel: 'גישת כניסה', originLabel: 'מקור', identity: 'זהות לקוחה', detailTitle: 'פרטי לקוחה', detailEyebrow: 'לקוחה', close: 'סגירת פרטים', memberships: 'הקשר מנוי', linkedAccess: 'גישה מקושרת', loadingContext: 'טוענים הקשר.', contextUnavailable: 'ההקשר הזה אינו זמין לתפקיד הניהול שלך.', contextError: 'לא ניתן לטעון את ההקשר הזה.', accessChanged: 'הגישה שלך השתנתה. נתוני לקוחות מוגנים נוקו.', membershipUnknown: 'מנוי', remainingStock: 'נותרו {{count}} כניסות', noMemberships: 'אין עדיין הקצאות מנוי.', recentActivity: 'פעילות אחרונה', linkageError: 'נתוני קישור הכניסה סותרים. גישה מקושרת לא נטענה.', noLogin: 'אין כניסה מקושרת.', accessStatus: 'מצב גישה', accessScope: 'תחום גישה', assignedRoles: 'תפקידים משויכים', unknownRole: 'תפקיד ללא שם', noRoles: 'אין תפקידים משויכים', effectivePermissions: 'הרשאות בפועל', revokeRole: 'הסרת תפקיד', chooseRole: 'בחירת תפקיד', assignRole: 'שיוך תפקיד', selectedMissing: 'הלקוחה שנבחרה אינה זמינה יותר.', validUntil: 'בתוקף עד {{date}}', noExpiry: 'ללא תאריך תפוגה', filters: { all: 'הכול', active: 'פעילות', inactive: 'לא פעילות' }, lifecycle: { active: 'פעילה', inactive: 'לא פעילה' }, origin: { managerCreated: 'נוצרה על ידי מנהלת', signup: 'הרשמה', other: 'מקור אחר' }, membershipStatus: { active: 'פעיל', inactive: 'לא פעיל', revoked: 'בוטל', replaced: 'הוחלף', expired: 'פג תוקף' }, membershipEvent: { membership_granted: 'מנוי הוקצה', membership_set: 'מנוי הוגדר', membership_upgraded: 'מנוי שודרג', membership_revoked: 'מנוי בוטל', class_registration: 'הרשמה לשיעור', registration_cancelled: 'הרשמה בוטלה', class_cancelled_restore: 'שחזור ביטול שיעור', manager_adjustment: 'התאמת מנהלת' }, userStatus: { active: 'פעילה', inactive: 'לא פעילה' }, scope: { product: 'סטודיו', platform: 'פלטפורמה' },
+          search: 'חיפוש לפי שם, אימייל או טלפון', noSearchResults: 'לא נמצאו לקוחות שמתאימות לחיפוש.', eyebrow: 'לקוחות', title: 'לקוחות', body: 'עיון באנשים שהסטודיו משרת ובהקשר השירות והגישה הזמין עבורם.', denied: 'גישת לקוחות אינה זמינה לתפקיד הניהול שלך.', refresh: 'רענון', loading: 'טוענים לקוחות.', empty: 'אין לקוחות בתצוגה הזו.', errorBody: 'לא ניתן לטעון לקוחות. אפשר לנסות שוב.', retry: 'ניסיון נוסף', previous: 'הקודם', next: 'הבא', loadingDetail: 'טוענים פרטי לקוחה.', detailError: 'לא ניתן לטעון פרטי לקוחה.', unnamed: 'לקוחה ללא שם', linked: 'כניסה מקושרת', unlinked: 'אין כניסה מקושרת', lifecycleLabel: 'מצב לקוחה', linkageLabel: 'גישת כניסה', originLabel: 'מקור', identity: 'זהות לקוחה', detailTitle: 'פרטי לקוחה', detailEyebrow: 'לקוחה', close: 'סגירת פרטים', memberships: 'הקשר מנוי', linkedAccess: 'גישה מקושרת', loadingContext: 'טוענים הקשר.', contextUnavailable: 'ההקשר הזה אינו זמין לתפקיד הניהול שלך.', contextError: 'לא ניתן לטעון את ההקשר הזה.', accessChanged: 'הגישה שלך השתנתה. נתוני לקוחות מוגנים נוקו.', membershipUnknown: 'מנוי', remainingStock: 'נותרו {{count}} כניסות', noMemberships: 'אין עדיין הקצאות מנוי.', recentActivity: 'פעילות אחרונה', linkageError: 'נתוני קישור הכניסה סותרים. גישה מקושרת לא נטענה.', noLogin: 'אין כניסה מקושרת.', accessStatus: 'מצב גישה', accessScope: 'תחום גישה', assignedRoles: 'תפקידים משויכים', unknownRole: 'תפקיד ללא שם', noRoles: 'אין תפקידים משויכים', effectivePermissions: 'הרשאות בפועל', revokeRole: 'הסרת תפקיד', chooseRole: 'בחירת תפקיד', assignRole: 'שיוך תפקיד', selectedMissing: 'הלקוחה שנבחרה אינה זמינה יותר.', validUntil: 'בתוקף עד {{date}}', noExpiry: 'ללא תאריך תפוגה', filters: { all: 'הכול', active: 'פעילות', inactive: 'לא פעילות' }, lifecycle: { active: 'פעילה', inactive: 'לא פעילה' }, origin: { managerCreated: 'נוצרה על ידי מנהלת', signup: 'הרשמה', other: 'מקור אחר' }, membershipStatus: { active: 'פעיל', inactive: 'לא פעיל', revoked: 'בוטל', replaced: 'הוחלף', expired: 'פג תוקף' }, membershipEvent: { membership_granted: 'מנוי הוקצה', membership_set: 'מנוי הוגדר', membership_upgraded: 'מנוי שודרג', membership_revoked: 'מנוי בוטל', class_registration: 'הרשמה לשיעור', registration_cancelled: 'הרשמה בוטלה', class_cancelled_restore: 'שחזור ביטול שיעור', manager_adjustment: 'התאמת מנהלת', monthly_renewal: 'חידוש חודשי' }, userStatus: { active: 'פעילה', inactive: 'לא פעילה' }, scope: { product: 'סטודיו', platform: 'פלטפורמה' },
         },
         customerMerge: {
           selections: { source: 'לקוחת המקור', survivor: 'הלקוחה המחוברת', replacement: 'החלפה' }, participantAttendance: { present: 'נוכחת', absent: 'נעדרת' }, participantKinds: { registered: 'רשומה', walk_in: 'מזדמנת', trial: 'שיעור ניסיון' }, participantAttendanceRules: { present_wins: 'סימון הנוכחות נשמר.' }, participantRepresentationRules: { survivor_wins: 'הייצוג של הלקוחה המחוברת נשמר.' },
@@ -2716,6 +2740,7 @@ const resources = {
           inactiveTemplate: '{{templateName}} (לא פעילה)',
           missingTemplate: 'תבנית לא זמינה ({{templateId}})',
           defaultStock: 'כניסות ברירת מחדל',
+          renewal: { label: 'חידוש מנוי', monthly: 'מתחדש ב־1 בכל חודש', none: 'ללא חידוש' },
           defaultDurationDays: 'תוקף ברירת מחדל',
           create: 'יצירת מינוי',
           edit: 'עריכה',
@@ -2779,6 +2804,7 @@ const resources = {
             registration_cancelled: 'הרשמה בוטלה',
             class_cancelled_restore: 'שחזור לאחר ביטול שיעור',
             manager_adjustment: 'עדכון מנהלת',
+            monthly_renewal: 'חידוש חודשי',
           },
         },
         detail: {
@@ -3183,6 +3209,16 @@ const resources = {
           validUntil: 'בתוקף עד',
           remaining: '{{stockRatio}} נותרו',
           remainingSuffix: 'נותרו',
+          lowEntries: {
+            monthly: {
+              title: 'נשארו לך 2 כניסות',
+              description: 'מכסת הכניסות שלך תתחדש ב־1 בחודש.',
+            },
+            none: {
+              title: 'נשארו לך רק 2 כניסות',
+              description: 'כשתסיימי אותן, רכשי מנוי חדש.',
+            },
+          },
           unlimited: 'ללא הגבלה',
           noEndDate: 'ללא תאריך סיום',
         },
