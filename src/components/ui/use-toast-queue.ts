@@ -33,6 +33,7 @@ export function useToastQueue() {
         toastId,
         window.setTimeout(() => dismissToast(toastId), TOAST_DURATION_MS),
       );
+      return toastId;
     },
     [dismissToast],
   );

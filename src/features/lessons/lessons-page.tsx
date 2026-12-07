@@ -25,6 +25,7 @@ import {
   authPath,
   termsPath,
 } from "@/content/site-content";
+import type { ReadProfile } from "@/features/account/low-entries-notice";
 import { ClassCalendarView } from "@/features/classes/class-calendar-view";
 import { ClassListView } from "@/features/classes/class-list-view";
 import {
@@ -165,9 +166,11 @@ function groupClassesByDate(
 export function LessonsPage({
   search,
   onNavigate,
+  readProfile,
 }: {
   search: string;
   onNavigate: (path: string) => void;
+  readProfile: ReadProfile;
 }) {
   const { t, i18n } = useTranslation();
   const { client, session } = useProductContext();
@@ -662,7 +665,7 @@ export function LessonsPage({
             locale: i18n.language,
             fallbackLocale: productDocumentFallbackLocale,
           }),
-          activeClient.profile.get(),
+          readProfile(activeClient),
         ]);
 
         if (cancelled) return;
@@ -705,6 +708,7 @@ export function LessonsPage({
     agreementLoadAttempt,
     client,
     i18n.language,
+    readProfile,
     selectedClassId,
     userId,
     t,

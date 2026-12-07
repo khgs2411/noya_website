@@ -31,7 +31,7 @@ import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { healthDeclarationPath, images } from "@/content/site-content";
-import { LowEntriesNotice } from "@/features/account/low-entries-notice";
+import type { ReadProfile } from "@/features/account/low-entries-notice";
 import { DocumentAgreement } from "@/features/documents/document-agreement";
 import { useHealthDeclaration } from "@/features/documents/use-health-declaration";
 import { getUserSupportingEmail } from "@/features/users/user-labels";
@@ -201,7 +201,13 @@ function getMembershipStockValue(
   );
 }
 
-export function ProfilePage({ onNavigate }: { onNavigate: (path: string) => void }) {
+export function ProfilePage({
+  onNavigate,
+  readProfile,
+}: {
+  onNavigate: (path: string) => void;
+  readProfile: ReadProfile;
+}) {
   const { t, i18n } = useTranslation();
   const {
     client,
@@ -239,7 +245,7 @@ export function ProfilePage({ onNavigate }: { onNavigate: (path: string) => void
       setErrorMessage(null);
     }
 
-    const result = await client.profile.get();
+    const result = await readProfile(client);
 
     if (result.error) {
       if (options?.silent) return;
@@ -280,7 +286,7 @@ export function ProfilePage({ onNavigate }: { onNavigate: (path: string) => void
           );
         });
     }
-  }, [client, session]);
+  }, [client, readProfile, session]);
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
@@ -431,13 +437,6 @@ export function ProfilePage({ onNavigate }: { onNavigate: (path: string) => void
 
   return (
     <main className="min-h-screen bg-background px-5 pb-12 pt-6 text-foreground sm:px-8">
-      {session && profileUser?.user_id === session.user.id && (
-        <LowEntriesNotice
-          key={session.user.id}
-          accessToken={session.access_token}
-          activeGrant={activeGrant}
-        />
-      )}
       <div className="mx-auto max-w-6xl">
         <button
           type="button"
