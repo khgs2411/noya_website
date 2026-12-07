@@ -947,6 +947,16 @@ const resources = {
           validUntil: 'Valid until',
           remaining: '{{stockRatio}} remaining',
           remainingSuffix: 'remaining',
+          lowEntries: {
+            monthly: {
+              title: 'You have 2 entries left',
+              description: 'Your entries reset on the 1st of the month.',
+            },
+            none: {
+              title: 'You have only 2 entries left',
+              description: 'Please buy a new membership once they run out.',
+            },
+          },
           unlimited: 'Unlimited',
           noEndDate: 'No end date',
         },
@@ -2068,6 +2078,16 @@ const resources = {
           validUntil: 'Действует до',
           remaining: '{{stockRatio}} осталось',
           remainingSuffix: 'осталось',
+          lowEntries: {
+            monthly: {
+              title: 'У вас осталось 2 занятия',
+              description: 'Количество занятий обновится 1-го числа месяца.',
+            },
+            none: {
+              title: 'У вас осталось всего 2 занятия',
+              description: 'Пожалуйста, купите новый абонемент, когда они закончатся.',
+            },
+          },
           unlimited: 'Без ограничения',
           noEndDate: 'Без даты окончания',
         },
@@ -3189,6 +3209,16 @@ const resources = {
           validUntil: 'בתוקף עד',
           remaining: '{{stockRatio}} נותרו',
           remainingSuffix: 'נותרו',
+          lowEntries: {
+            monthly: {
+              title: 'נשארו לך 2 כניסות',
+              description: 'מכסת הכניסות שלך תתחדש ב־1 בחודש.',
+            },
+            none: {
+              title: 'נשארו לך רק 2 כניסות',
+              description: 'כשתסיימי אותן, רכשי מנוי חדש.',
+            },
+          },
           unlimited: 'ללא הגבלה',
           noEndDate: 'ללא תאריך סיום',
         },
